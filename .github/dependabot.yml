@@ -1,0 +1,25 @@
+version: 2
+# Weekly updates for the pinned action SHAs and the PostgreSQL base image
+# digest. A Postgres major is a migration, not a bump: never proposed here.
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: "Africa/Cairo"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: "/images/postgres"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: "Africa/Cairo"
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
