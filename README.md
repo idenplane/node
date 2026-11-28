@@ -15,3 +15,22 @@ A changed file is refused.
 
 Each release lists the SHA-256 of every binary (`SHA256SUMS`) and the entry
 for the signed agent releases document (`release.json`).
+
+## Verifying the PostgreSQL image
+
+From `17.12-pgbackrest2.60.1-3`, each published digest is signed keylessly with
+cosign by the `postgres-image` workflow on `main`. It carries an SPDX SBOM as
+a signed attestation, and BuildKit's SBOM and SLSA provenance:
+
+```bash
+cosign verify ghcr.io/idenplane/node-postgres@sha256:<digest> \
+  --certificate-identity https://github.com/idenplane/node/.github/workflows/postgres-image.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+cosign verify-attestation ghcr.io/idenplane/node-postgres@sha256:<digest> --type spdxjson \
+  --certificate-identity https://github.com/idenplane/node/.github/workflows/postgres-image.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+## License
+
+[MIT](LICENSE).
