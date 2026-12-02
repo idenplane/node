@@ -10,7 +10,7 @@
 #
 # The resulting image is referenced from the signed release catalog by digest
 # (components.postgres), never by tag.
-FROM postgres:17.12-trixie@sha256:b60e90042aa6b8dbecd58e224b3e36114dbf8ad754465264c2476ad58a86e45c
+FROM postgres:17.12-trixie@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
 
 ARG PGBACKREST_VERSION=2.60.1-1.pgdg13+1
 
